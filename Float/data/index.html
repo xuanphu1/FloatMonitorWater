@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Float Configuration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f0f0f0;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #333;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0 5px 0;
+            box-sizing: border-box;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 4px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #555;
+            margin-top: 30px;
+            border-top: 2px solid #eee;
+            padding-top: 20px;
+        }
+        .info {
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 5px 0;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Float Configuration</h1>
+        <form id="configForm" action="/save" method="POST">
+            <label>Text gửi:</label>
+            <input type="text" name="text" id="text" value="Hello từ Float" required>
+            
+            <label>Khoảng thời gian gửi (ms):</label>
+            <input type="number" name="interval" id="interval" value="2000" min="100" required>
+            
+            <label>Giá trị min:</label>
+            <input type="number" name="min" id="min" value="0" required>
+            
+            <label>Giá trị max:</label>
+            <input type="number" name="max" id="max" value="100" required>
+            
+            <label>Hệ số nhân:</label>
+            <input type="number" step="0.1" name="mult" id="mult" value="1.2" required>
+            
+            <button type="submit">Lưu cấu hình</button>
+        </form>
+        
+        <h2>Thông tin thiết bị</h2>
+        <div class="info">
+            <p><strong>MAC Address:</strong> <span id="mac"></span></p>
+            <p><strong>IP Address:</strong> <span id="ip"></span></p>
+            <p><strong>SSID:</strong> Float_Config</p>
+        </div>
+    </div>
+    
+    <script>
+        // Load thông tin thiết bị khi trang load
+        window.onload = function() {
+            fetch('/info')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('mac').textContent = data.mac || 'N/A';
+                    document.getElementById('ip').textContent = data.ip || 'N/A';
+                    document.getElementById('text').value = data.text || 'Hello từ Float';
+                    document.getElementById('interval').value = data.interval || 2000;
+                    document.getElementById('min').value = data.min || 0;
+                    document.getElementById('max').value = data.max || 100;
+                    document.getElementById('mult').value = data.mult || 1.2;
+                });
+        };
+    </script>
+</body>
+</html>
+
